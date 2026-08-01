@@ -2,6 +2,10 @@ from fastapi import FastAPI
 from app.api.routes.resume import router as resume_router
 from app.api.routes.health import router as health_router
 from app.core.settings import settings
+from app.database.database import Base, engine
+from app.database import models
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title=settings.APP_NAME,
