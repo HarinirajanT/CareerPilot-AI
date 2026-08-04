@@ -4,6 +4,7 @@ import uuid
 from fastapi import UploadFile
 from sqlalchemy.orm import Session
 
+from app.parsers.resume_parser import extract_text_from_pdf
 from app.repositories.resume_repository import ResumeRepository
 from app.schemas.resume import ResumeUploadResponse
 from app.utils.file_validator import validate_file
@@ -34,14 +35,19 @@ async def save_resume(
 
     # Save metadata to SQLite
     resume = ResumeRepository.create_resume(
-    db=db,
-    original_filename=file.filename,
-    stored_filename=unique_filename,
-    content_type=file.content_type,
-    file_size=len(content),
-)
+        db=db,
+        original_filename=file.filename,
+        stored_filename=unique_filename,
+        content_type=file.content_type,
+        file_size=len(content),
+    )
 
     print("Saved Resume ID:", resume.id)
+
+    # Extract resume information
+    parsed_resume = extract_text_from_pdf(file_path)
+
+    preview = parsed_resume["text"][:500]
 
     return ResumeUploadResponse(
         original_filename=file.filename,
@@ -49,4 +55,9 @@ async def save_resume(
         content_type=file.content_type,
         size=len(content),
         status="uploaded",
+
+        page_count=parsed_resume["page_count"],
+        word_count=parsed_resume["word_count"],
+        character_count=parsed_resume["character_count"],
+        preview=preview,
     )

@@ -1,18 +1,27 @@
-import fitz  # PyMuPDF
+import fitz
 
 
-def extract_text_from_pdf(file_path: str) -> str:
+def extract_text_from_pdf(file_path: str) -> dict:
     """
-    Extract all text from a PDF file.
+    Extract text and statistics from a PDF.
     """
 
     document = fitz.open(file_path)
 
     text = ""
 
+    page_count = len(document)
+
     for page in document:
         text += page.get_text()
 
     document.close()
 
-    return text.strip()
+    text = text.strip()
+
+    return {
+        "text": text,
+        "page_count": page_count,
+        "word_count": len(text.split()),
+        "character_count": len(text),
+    }
