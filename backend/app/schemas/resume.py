@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel
 
 
@@ -8,8 +10,4 @@ class ResumeUploadResponse(BaseModel):
     size: int
     status: str
 
-    page_count: int
-    word_count: int
-    character_count: int
-
-    preview: str
+    analysis: dict[str, Any]
