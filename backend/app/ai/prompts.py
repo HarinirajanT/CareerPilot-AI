@@ -12,7 +12,7 @@ Do not add explanations.
 
 Use exactly this structure:
 
-{
+{{
     "name": null,
     "email": null,
     "phone": null,
@@ -22,7 +22,7 @@ Use exactly this structure:
     "education": [],
     "projects": [],
     "certifications": []
-}
+}}
 
 Rules:
 
