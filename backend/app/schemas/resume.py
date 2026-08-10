@@ -10,4 +10,10 @@ class ResumeUploadResponse(BaseModel):
     size: int
     status: str
 
-    analysis: dict[str, Any]
+    page_count: int
+    word_count: int
+    character_count: int
+
+    preview: str
+
+    ai_resume: dict[str, Any] | None = None
