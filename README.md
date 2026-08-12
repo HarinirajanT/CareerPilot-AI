@@ -11,8 +11,6 @@ An AI-powered career assistant that helps job seekers analyze resumes, match the
 
 ---
 
-## ✨ Features
-
 ### ✅ Completed
 
 - FastAPI REST API
@@ -29,11 +27,12 @@ An AI-powered career assistant that helps job seekers analyze resumes, match the
 - Resume Section Detection
 - Skill / Keyword Detection
 - Resume Health Analysis
+- AI Resume Understanding
+- Structured Resume Extraction using LLM
+- AI Job Description Analysis
 
 ### 🔄 In Progress
 
-- AI Resume Understanding
-- Structured Resume Extraction using LLM
 - Resume ↔ Job Description Matching
 
 ### 🚧 Coming Soon
