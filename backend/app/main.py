@@ -4,6 +4,7 @@ from app.api.routes.health import router as health_router
 from app.core.settings import settings
 from app.database.database import Base, engine
 from app.database import models
+from app.api.routes.v1.matching import router as matching_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -13,6 +14,7 @@ app = FastAPI(
     version=settings.APP_VERSION,
 )
 # Register all API routers
+
 app.include_router(
     resume_router,
     prefix=settings.API_PREFIX
@@ -20,6 +22,11 @@ app.include_router(
 
 app.include_router(
     health_router,
+    prefix=settings.API_PREFIX
+)
+
+app.include_router(
+    matching_router,
     prefix=settings.API_PREFIX
 )
 
