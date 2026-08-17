@@ -23,7 +23,7 @@ client = Groq(
 
 def generate_response(
     prompt: str,
-    model: str = "llama-3.3-70b-versatile",
+    model: str = "llama-3.1-8b-instant",
 ) -> str:
 
     response = client.chat.completions.create(

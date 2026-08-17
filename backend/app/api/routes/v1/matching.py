@@ -1,9 +1,12 @@
 from fastapi import APIRouter
 
 from app.analyzers.job_matcher import match_skills
+from app.ai.job_analyzer import analyze_job_description
+
 from app.schemas.matching import (
     JobMatchRequest,
     JobMatchResponse,
+    JobDescriptionRequest,
 )
 
 
@@ -26,3 +29,14 @@ async def match_resume_with_job(
     )
 
     return result
+
+
+@router.post("/analyze")
+async def analyze_and_match_job(
+    request: JobDescriptionRequest,
+):
+    job_analysis = analyze_job_description(
+        request.job_description
+    )
+
+    return job_analysis
