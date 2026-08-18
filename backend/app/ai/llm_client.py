@@ -20,10 +20,9 @@ client = Groq(
     api_key=GROQ_API_KEY
 )
 
-
 def generate_response(
     prompt: str,
-    model: str = "llama-3.1-8b-instant",
+    model: str = "openai/gpt-oss-120b",
 ) -> str:
 
     response = client.chat.completions.create(
