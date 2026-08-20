@@ -4,6 +4,8 @@ from pydantic import BaseModel
 
 
 class ResumeUploadResponse(BaseModel):
+    resume_id: str
+
     original_filename: str
     stored_filename: str
     content_type: str

@@ -57,6 +57,8 @@ async def save_resume(
     )
 
     return ResumeUploadResponse(
+        resume_id=resume.id,
+
         original_filename=file.filename,
         stored_filename=unique_filename,
         content_type=file.content_type,

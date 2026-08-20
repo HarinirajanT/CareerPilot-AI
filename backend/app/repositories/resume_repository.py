@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.database.models import Resume
 
+
 class ResumeRepository:
 
     @staticmethod
@@ -27,3 +28,15 @@ class ResumeRepository:
         db.refresh(resume)
 
         return resume
+
+    @staticmethod
+    def get_resume_by_id(
+        db: Session,
+        resume_id: str,
+    ) -> Resume | None:
+
+        return (
+            db.query(Resume)
+            .filter(Resume.id == resume_id)
+            .first()
+        )
