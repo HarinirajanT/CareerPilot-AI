@@ -25,9 +25,6 @@ An AI-powered career assistant that helps job seekers analyze resumes, match the
 * AI Resume Understanding
 * Structured Resume Extraction using LLM
 * AI Job Description Analysis
-
-### 🔄 In Progress
-
 * Resume ↔ Job Description Matching
 
 ### 🚧 Coming Soon
