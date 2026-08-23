@@ -57,7 +57,6 @@ An AI-powered career assistant that helps job seekers analyze resumes, match the
 * Groq
 * GPT-OSS-120B
 * LangChain *(planned)*
-* Ollama *(planned)*
 
 ### Frontend
 
