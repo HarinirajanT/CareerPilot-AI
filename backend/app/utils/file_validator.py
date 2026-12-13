@@ -1,20 +1,11 @@
-from fastapi import HTTPException, UploadFile
+from fastapi import HTTPException
 
-ALLOWED_EXTENSIONS = {".pdf", ".docx"}
-MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
+from app.core.settings import settings
 
 
-def validate_file(file: UploadFile, file_size: int):
-    filename = file.filename.lower()
+def validate_file(filename: str, content: bytes) -> None:
+    if len(content) > settings.MAX_FILE_SIZE:
+        raise HTTPException(status_code=400, detail="The file is too large (5 MB limit).")
 
-    if not any(filename.endswith(ext) for ext in ALLOWED_EXTENSIONS):
-        raise HTTPException(
-            status_code=400,
-            detail="Only PDF and DOCX files are allowed."
-        )
-
-    if file_size > MAX_FILE_SIZE:
-        raise HTTPException(
-            status_code=400,
-            detail="Maximum allowed file size is 5 MB."
-        )
+    if not filename.lower().endswith(".pdf") or not content.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="Please upload a PDF file.")

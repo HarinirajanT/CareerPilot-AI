@@ -88,7 +88,7 @@ def calculate_resume_health(
 
             suggestions.append(f"Add a '{section}' section")
 
-    if len(detected_sections) >= len(REQUIRED_SECTIONS):
+    if all(section in detected_sections for section in REQUIRED_SECTIONS):
 
         strengths.append("All important resume sections are present")
 

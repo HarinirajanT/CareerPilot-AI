@@ -28,7 +28,7 @@ def detect_keywords(text: str) -> list[str]:
 
     for keyword in TECHNOLOGY_KEYWORDS:
 
-        pattern = rf"\b{re.escape(keyword.lower())}\b"
+        pattern = rf"(?<![\w+#]){re.escape(keyword.lower())}(?![\w+#])"
 
         if re.search(pattern, text_lower):
 

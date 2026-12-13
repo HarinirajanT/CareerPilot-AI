@@ -1,21 +1,14 @@
+from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
-class ResumeUploadResponse(BaseModel):
-    resume_id: str
+class ResumeResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
 
+    id: str
     original_filename: str
-    stored_filename: str
-    content_type: str
-    size: int
-    status: str
-
-    page_count: int
-    word_count: int
-    character_count: int
-
-    preview: str
-
-    ai_resume: dict[str, Any] | None = None
+    data: dict[str, Any]
+    analysis: dict[str, Any]
+    created_at: datetime

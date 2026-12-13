@@ -33,29 +33,35 @@ def normalize_text(text: str) -> str:
     return text.lower()
 
 
+def heading_candidates(text: str) -> set[str]:
+    """
+    Possible headings: a short line on its own, or the part before a colon.
+    Words inside normal sentences are ignored.
+    """
+
+    candidates = set()
+
+    for line in normalize_text(text).splitlines():
+        head = line.split(":", 1)[0].strip(" \t-|•●▪*#")
+        for part in re.split(r"\s*(?:&|/|\band\b)\s*", head):
+            candidates.add(" ".join(part.split()))
+        candidates.add(" ".join(head.split()))
+
+    return candidates
+
+
 def detect_sections(text: str) -> list[str]:
     """
     Detect available sections in the resume.
     """
 
-    text = normalize_text(text)
+    headings = heading_candidates(text)
 
-    detected_sections = []
-
-    for standard_section, aliases in SECTION_ALIASES.items():
-
-        for alias in aliases:
-
-            # Match alias as a whole phrase
-            pattern = rf"\b{re.escape(alias.lower())}\b"
-
-            if re.search(pattern, text):
-
-                detected_sections.append(standard_section)
-
-                break
-
-    return detected_sections
+    return [
+        section
+        for section, aliases in SECTION_ALIASES.items()
+        if any(alias in headings for alias in aliases)
+    ]
 
 
 def detect_missing_sections(

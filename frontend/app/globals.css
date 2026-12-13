@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* Night flight: deep sky, a warm horizon and one amber beacon. */
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --color-night: #101b3b;
+  --color-altitude: #2c4a8a;
+  --color-horizon: #ffb38a;
+  --color-beacon: #ffc857;
+  --color-cloud: #f3f6fb;
+  --color-go: #1f8a68;
+}
+
+html { scroll-behavior: smooth; }
+h1, h2, h3 { font-family: var(--font-bricolage), system-ui, sans-serif; letter-spacing: -0.02em; }
+:focus-visible { outline: 3px solid var(--color-beacon); outline-offset: 2px; }
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-6xl px-5; }
+  .card { @apply rounded-3xl border border-night/10 bg-white p-6; box-shadow: 0 18px 40px -28px rgb(16 27 59 / 0.45); }
+  .input { @apply w-full rounded-xl border border-night/20 bg-white px-4 py-2.5 text-night outline-none transition focus:border-altitude focus:ring-4 focus:ring-altitude/15; }
+  .btn { @apply inline-flex items-center justify-center rounded-full bg-beacon px-6 py-3 font-semibold text-night transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-plain { @apply inline-flex items-center justify-center rounded-full border border-night/20 bg-white px-4 py-2 text-sm font-semibold text-night transition hover:bg-cloud disabled:opacity-50; }
+  .step { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-night text-sm font-bold text-beacon; }
+  .alert { @apply rounded-xl bg-red-50 px-4 py-2 text-sm text-red-700; }
+  .sky { background: linear-gradient(180deg, #101b3b 0%, #2c4a8a 62%, #c98a96 86%, #ffb38a 100%); }
+  .stars {
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 42%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 47% 9%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 63% 31%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 81% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 38%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 47%, #fff 50%, transparent 51%);
+  }
+  .perforation { border-top: 2px dashed rgb(16 27 59 / 0.2); }
+}
+
+@layer components {
+  .pop { animation: pop 0.35s ease-out both; }
+  .shake { animation: shake 0.35s ease-in-out; }
+  .takeoff { animation: takeoff 2.4s ease-in-out infinite; }
+  .stamp {
+    @apply flex w-36 flex-col items-center rounded-xl border-4 border-go py-2 font-display text-xl font-bold text-go;
+    animation: stamp 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+    transform: rotate(-8deg);
+  }
+  .stamp span { @apply text-4xl; }
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.4) rotate(-20deg); } }
+@keyframes takeoff {
+  from { transform: translate(-60vw, 18vh) rotate(-16deg); }
+  50% { transform: translate(0, 0) rotate(-10deg); }
+  to { transform: translate(60vw, -30vh) rotate(-24deg); }
+}
+
+/* Landing page: animations that start when a section scrolls into view. */
+.route-line { clip-path: inset(0); }
+.route-plane { position: absolute; top: -13px; left: calc(100% - 1.75rem); z-index: 10; }
+.instrument::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: rgb(255 255 255 / 0.2); transform-origin: left;
+}
+.instrument::after {
+  content: ""; position: absolute; top: -1px; left: 0; height: 3px; width: 0;
+  background: var(--color-horizon); transition: width 0.3s ease;
+}
+.instrument:hover::after { width: 100%; }
+
+.reveal.in .route-line { animation: draw 2.4s linear both; }
+.reveal.in .route-plane { animation: fly 2.4s linear both; }
+.reveal.in .stop-dot { animation: dot 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) calc(var(--i) * 0.8s) both; }
+.reveal.in .stop-text { animation: rise 0.6s ease-out calc(var(--i) * 0.8s + 0.15s) both; }
+.reveal.in .instrument::before { animation: stretch 0.7s ease-out calc(var(--i) * 0.14s) both; }
+.reveal.in .instrument > * { animation: rise 0.6s ease-out calc(var(--i) * 0.14s + 0.2s) both; }
+
+/* Hold everything back until it is scrolled to, unless the visitor prefers no motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal:not(.in) :is(.route-line, .route-plane, .stop-dot, .stop-text, .instrument > *),
+  .reveal:not(.in) .instrument::before { opacity: 0; }
+}
+
+@keyframes draw { from { clip-path: inset(0 100% 0 0); } }
+@keyframes fly { from { left: 0; } }
+@keyframes dot { from { opacity: 0; transform: scale(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes stretch { from { transform: scaleX(0); } }
+
+/* One continuous night sky behind the signed-in pages. */
+.backdrop {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #101b3b 0%, #2c4a8a 42%, #c98a96 80%, #ffb38a 100%);
+}
+.backdrop ~ .sky { background: transparent; }
+
+/* Charts and the departures board. */
+.line-draw { stroke-dasharray: 1; animation: line 1.2s ease-out both; }
+.bar-grow { transform-origin: left; animation: stretch 0.8s ease-out both; }
+.bar-rise { transform-origin: bottom; animation: up 0.6s ease-out both; }
+.flame { color: #c2410c; animation: beat 1.2s ease-in-out infinite; display: inline-block; }
+.confetti { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall ease-in both; }
+@keyframes line { from { stroke-dashoffset: 1; } }
+@keyframes up { from { transform: scaleY(0); } }
+@keyframes beat { 50% { transform: scale(1.1); } }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+/* Glass, glow and motion. */
+@layer components {
+  .card, .glass {
+    background:
+      radial-gradient(22rem circle at var(--x, -999px) var(--y, -999px), rgb(255 200 87 / 0.22), transparent 60%),
+      rgb(255 255 255 / 0.8);
+    border: 1px solid rgb(255 255 255 / 0.65);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+  }
+  .card {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 22px 45px -26px rgb(16 27 59 / 0.55);
+    animation: card-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    transition: box-shadow 0.3s ease, translate 0.3s ease;
+  }
+  .card:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 30px 60px -28px rgb(16 27 59 / 0.7); }
+  .card:nth-of-type(2) { animation-delay: 0.08s; }
+  .card:nth-of-type(3) { animation-delay: 0.16s; }
+
+  /* A light sweeps across the main buttons on hover, and they give a little when pressed. */
+  .btn {
+    background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.65) 50%, transparent 65%);
+    background-size: 250% 100%; background-position: 130% 0;
+    transition: background-position 0.6s ease, scale 0.15s ease, box-shadow 0.3s ease;
+  }
+  .btn:hover:not(:disabled) { background-position: -30% 0; box-shadow: 0 8px 24px -8px rgb(255 200 87 / 0.9); }
+  .btn:active:not(:disabled), .btn-plain:active:not(:disabled) { scale: 0.95; }
+}
+
+.nav-glass {
+  background: rgb(16 27 59 / 0.97);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+@supports (animation-timeline: scroll()) {
+  .nav-glass::after {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%;
+    background: linear-gradient(90deg, var(--color-beacon), var(--color-horizon));
+    transform-origin: left; animation: progress linear both; animation-timeline: scroll();
+  }
+}
+
+.backdrop { overflow: hidden; }
+.backdrop::before {
+  content: ""; position: absolute; inset: 0 0 45% 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 19% 68%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 69% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 55%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 95% 27%, #fff 50%, transparent 51%);
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+.shooting-star {
+  position: absolute; top: 14%; left: 75%; width: 110px; height: 2px; opacity: 0;
+  background: linear-gradient(90deg, #fff, transparent); rotate: -24deg;
+  animation: shoot 9s ease-in 2s infinite;
+}
+.shooting-star.late { top: 30%; left: 35%; animation-delay: 6.5s; animation-duration: 13s; }
+.cloud {
+  position: absolute; bottom: 8%; left: -30rem; width: 30rem; height: 7rem; border-radius: 999px;
+  background: rgb(255 255 255 / 0.28); filter: blur(34px); animation: drift-by 48s linear infinite;
+}
+.cloud.second { bottom: 28%; scale: 0.7; animation-duration: 70s; animation-delay: -30s; }
+.float { animation: float 6s ease-in-out infinite; }
+
+@keyframes card-in { from { opacity: 0; transform: translateY(26px) scale(0.98); } }
+@keyframes progress { from { transform: scaleX(0); } }
+@keyframes twinkle { from { opacity: 0.35; } }
+@keyframes shoot {
+  0% { opacity: 0; transform: translateX(0); }
+  3% { opacity: 1; }
+  12%, 100% { opacity: 0; transform: translateX(-340px); }
+}
+@keyframes drift-by { to { transform: translateX(calc(100vw + 60rem)); } }
+@keyframes float { 50% { transform: translateY(-9px); } }
+
+/* Home page: radar, skill ticker and live tiles. */
+.radar {
+  position: relative; width: min(16rem, 100%); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; overflow: hidden;
+  border: 1px solid rgb(255 200 87 / 0.5);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12)) center / 1px 100% no-repeat,
+    linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12)) center / 100% 1px no-repeat,
+    repeating-radial-gradient(circle, transparent 0 2.6rem, rgb(255 255 255 / 0.14) 2.6rem calc(2.6rem + 1px));
+}
+.sweep {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(transparent 0 270deg, rgb(255 200 87 / 0.55));
+  animation: sweep 4s linear infinite;
+}
+.blip {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--color-horizon);
+  box-shadow: 0 0 14px 4px rgb(255 179 138 / 0.7); animation: blip 4s ease-out infinite;
+}
+.instrument {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.14) 50%, transparent 60%) 150% 0 / 300% 100%,
+    rgb(255 255 255 / 0.05);
+  animation: sheen 6s ease-in-out calc(var(--i) * 0.5s) infinite;
+  transition: translate 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.instrument:hover { translate: 0 -6px; border-color: var(--color-beacon); box-shadow: 0 18px 36px -18px rgb(255 200 87 / 0.7); }
+.instrument::before { inset: 0 1rem auto 1rem; }
+.instrument::after { top: auto; bottom: 0; left: 1rem; max-width: calc(100% - 2rem); }
+.ticker { overflow: hidden; background: var(--color-beacon); color: var(--color-night); padding-block: 0.75rem; }
+.ticker > div { display: flex; width: max-content; animation: ticker 30s linear infinite; }
+.ticker span { padding-inline: 1.5rem; font-weight: 700; white-space: nowrap; }
+
+@keyframes sweep { to { rotate: 360deg; } }
+@keyframes blip { 0%, 100% { opacity: 0.2; scale: 0.7; } 25% { opacity: 1; scale: 1.2; } }
+@keyframes sheen { 0%, 55% { background-position: 150% 0, 0 0; } 100% { background-position: -50% 0, 0 0; } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media print {
+  .backdrop { display: none; }
+  body { background: white !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

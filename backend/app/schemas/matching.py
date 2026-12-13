@@ -1,29 +1,20 @@
-from pydantic import BaseModel
+from datetime import datetime
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
-class JobMatchRequest(BaseModel):
-
-    resume_skills: list[str]
-
-    required_skills: list[str]
-
-
-class JobMatchResponse(BaseModel):
-
-    matching_skills: list[str]
-
-    missing_skills: list[str]
-
-    match_percentage: int
-
-
-class JobDescriptionRequest(BaseModel):
-
-    job_description: str
-
-
-class ResumeJobMatchRequest(BaseModel):
-
+class MatchRequest(BaseModel):
     resume_id: str
+    job_description: str = Field(min_length=50, max_length=12000)
 
-    job_description: str
+
+class MatchResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    resume_id: str
+    job_title: str | None
+    result: dict[str, Any]
+    documents: dict[str, str]
+    created_at: datetime
